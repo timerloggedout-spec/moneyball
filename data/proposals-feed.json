@@ -1,6 +1,6 @@
 {
  "schema": "moneyball-proposals-feed/v1",
- "generated_at": "2026-11-04T09:56:57Z",
+ "generated_at": "2026-12-02T12:58:30Z",
  "generator": "scripts/generate_proposals_feed.py (DESIGN \u00a713.5)",
  "claims_ceiling": {
   "labelling": "PAPER / TEST \u2014 proposals are stage-0 decision objects: they create no position, move no balance, and score nothing.",
