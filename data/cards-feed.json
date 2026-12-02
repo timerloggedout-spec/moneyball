@@ -1,12 +1,12 @@
 {
  "schema": "moneyball-cards-feed/v1",
- "generated_at": "2026-11-04T00:05:50Z",
+ "generated_at": "2026-12-02T12:58:30Z",
  "generator": "scripts/generate_cards_feed.py (moneyball repo, lane A)",
- "generator_run_id": "local-2026-11-04T00:05:50Z",
+ "generator_run_id": "local-2026-12-02T12:58:30Z",
  "sources": {
   "registry": "termux-monorepo/docs/ops/AGENT-MONIKERS.md",
   "book_feed_schema": "agentic-gambling-book-feed/v1",
-  "book_subjects": 38,
+  "book_subjects": 39,
   "book_settlements": 1
  },
  "population_scope": "v1: lead SSOT table + Fleet GitHub App function identities; lane-coordination monikers and 4n0n entrant identities are NOT card population (Registry boundary rules)",
@@ -60,7 +60,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -88,7 +88,7 @@
    "card_id": "sparkflux",
    "moniker_v1": "sparkFlux",
    "moniker_v2": null,
-   "role": "Gemini CLI (on-demand)",
+   "role": "Gemini CLI (RETIRED 2026-11-12)",
    "source": "ssot-lead",
    "status": "INTAKE",
    "stats": {
@@ -125,7 +125,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -180,7 +180,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -234,7 +234,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -298,7 +298,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -363,7 +363,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -418,7 +418,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -473,7 +473,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -528,7 +528,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -583,7 +583,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -638,7 +638,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -693,7 +693,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -748,7 +748,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -803,7 +803,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -858,7 +858,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -913,7 +913,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -968,7 +968,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1023,7 +1023,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1079,7 +1079,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1135,7 +1135,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1191,7 +1191,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1247,7 +1247,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1303,7 +1303,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1359,7 +1359,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1415,7 +1415,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1471,7 +1471,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1527,7 +1527,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1583,7 +1583,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1639,7 +1639,7 @@
     "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
     "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
    },
-   "snapshot_at": "2026-11-04T00:05:50Z",
+   "snapshot_at": "2026-12-02T12:58:30Z",
    "receipts": [
     {
      "field": "identity",
@@ -1653,6 +1653,62 @@
     }
    ],
    "actor": "termux-fleet-moneyball[bot]"
+  },
+  {
+   "card_id": "proctor-quarantinebrowserclerk",
+   "moniker_v1": "Proctor · QuarantineBrowserClerk",
+   "moniker_v2": null,
+   "role": "Termux Fleet QuarantineBrowserClerk",
+   "source": "fleet-app",
+   "status": "INTAKE",
+   "stats": {
+    "provenance_units": null,
+    "landed_prs": null,
+    "mirror_scores": null,
+    "book": {
+     "forecasts_issued": null,
+     "brier": null,
+     "hit_rate": null,
+     "open_positions": null
+    },
+    "subjects_active": null,
+    "countdown_refs": null
+   },
+   "stat_null_states": {
+    "provenance_units": "NOT_ESTABLISHED",
+    "landed_prs": "NOT_ESTABLISHED",
+    "mirror_scores": "NOT_ESTABLISHED",
+    "book.forecasts_issued": "NOT_ESTABLISHED",
+    "book.brier": "NOT_ESTABLISHED",
+    "book.hit_rate": "NOT_ESTABLISHED",
+    "book.open_positions": "NOT_ESTABLISHED",
+    "subjects_active": "NOT_ESTABLISHED",
+    "countdown_refs": "NOT_ESTABLISHED"
+   },
+   "mechanics": {
+    "allocation_algorithm": null,
+    "allocation_snapshot": null,
+    "terms": null
+   },
+   "mechanics_null_states": {
+    "allocation_algorithm": "NOT_ESTABLISHED for this card - a per-INSTANCE allocation record exists (Speculators-build source mapping, 2026-11-03: the 12 token-strategies-1 instances map to strategy ids {baseline, eagle3, peagle, dflash, dspark, mtp} x verifiers {Qwen/Qwen3-8B, meta-llama/Llama-3.1-8B-Instruct}; algorithm version NOT_RECORDED for all - the registry's only pin is the registry-wide FORK_REF) but it keys instances (instance_key / wallet), not cards; no card-to-instance binding record exists, so no value renders on any card. Instance cards, when that population lands, render from that mapping receipt-cited",
+    "allocation_snapshot": "NOT_ESTABLISHED - no category-usage window exists (campaign runs 0 executed); the pool-scope-methods/v1 N>=30 floor cannot be met, so no number is rendered",
+    "terms": "NOT_ESTABLISHED - DESIGN S.11 records the schema-level basis only; no per-agent recorded change/sale/royalty terms exist"
+   },
+   "snapshot_at": "2026-12-02T12:58:30Z",
+   "receipts": [
+    {
+     "field": "identity",
+     "type": "feed",
+     "ref": "termux-monorepo/docs/ops/AGENT-MONIKERS.md#fleet-app-identities row `Proctor · QuarantineBrowserClerk`"
+    },
+    {
+     "field": "status",
+     "type": "feed",
+     "ref": "termux-monorepo/docs/ops/AGENT-MONIKERS.md#fleet-app-identities row `Proctor · QuarantineBrowserClerk`"
+    }
+   ],
+   "actor": "— (not provisioned; create leg killed 2026-11-03, below)"
   }
  ]
 }
