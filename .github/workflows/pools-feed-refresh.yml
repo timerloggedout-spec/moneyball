@@ -1,0 +1,84 @@
+name: pools-feed-refresh
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 * * * *"
+  repository_dispatch:
+    types: [wallet-ledger-changed, cards-feed-changed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pools-feed-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint the App installation token (before checkout)
+        id: app-token
+        uses: actions/create-github-app-token@b60ed23e06e1e229cd0384bf542ad2781a8df21e # v3
+        with:
+          app-id: ${{ vars.TERMUX_FLEET_MONEYBALL_APP_ID }}
+          private-key: ${{ secrets.TERMUX_FLEET_MONEYBALL_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Fetch the canonical monorepo wallet ledger
+        id: ledger
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/timerloggedout-spec/termux-monorepo/master/ops/agentic-gambling/site/wallet-ledger.jsonl" -o "$RUNNER_TEMP/wallet-ledger.jsonl"
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          data = Path(os.environ["RUNNER_TEMP"] + "/wallet-ledger.jsonl").read_bytes()
+          blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"blob={blob}\\n")
+          PY
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"] + "/wallet-ledger.jsonl")
+          rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+          if not rows or rows[-1].get("seq") != len(rows):
+              raise SystemExit("wallet ledger sequence is empty or non-contiguous at its head")
+          print(f"wallet ledger: {len(rows)} events · head seq {rows[-1]['seq']}")
+          PY
+
+      - name: Regenerate pools from ledger and canonical cards
+        run: |
+          python3 scripts/generate_pools_feed.py \
+            --ledger "$RUNNER_TEMP/wallet-ledger.jsonl" \
+            --cards data/cards-feed.json \
+            --ledger-blob "${{ steps.ledger.outputs.blob }}" \
+            --out data/pools-feed.json
+
+      - name: Validate all published feeds
+        run: python3 scripts/validate_feeds.py
+
+      - name: Commit the refreshed pools feed
+        run: |
+          if git diff --quiet -- data/pools-feed.json; then
+            echo "Pools feed unchanged — no commit."
+            exit 0
+          fi
+          git config user.name "termux-fleet-moneyball[bot]"
+          git config user.email "termux-fleet-moneyball[bot]@users.noreply.github.com"
+          git add data/pools-feed.json
+          git commit -m "data: pools-feed refresh from monorepo wallet ledger (run ${{ github.run_id }})"
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt) -- rebasing onto origin/main"
+            git pull --rebase origin main
+          done
+          echo "push still rejected after 3 attempts"
+          exit 1
