@@ -57,6 +57,7 @@ jobs:
             --ledger "$RUNNER_TEMP/wallet-ledger.jsonl" \
             --cards data/cards-feed.json \
             --ledger-blob "${{ steps.ledger.outputs.blob }}" \
+            --generator-note "regen via generator of record; split carried mechanically from provisioning events" \
             --out data/pools-feed.json
 
       - name: Validate all published feeds
