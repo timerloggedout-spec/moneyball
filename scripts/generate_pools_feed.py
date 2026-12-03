@@ -71,6 +71,8 @@ def _card_aliases(cards_feed):
 def _resolve_card_id(event, card_ids, aliases):
     card_ref = event.get("card_ref")
     if card_ref:
+        if not card_ids and not aliases:
+            return str(card_ref)
         resolved = card_ref if card_ref in card_ids else aliases.get(str(card_ref)) or aliases.get(_slug(card_ref))
         if resolved:
             return resolved
@@ -102,6 +104,10 @@ def main():
     a = ap.parse_args()
     events = [json.loads(l) for l in Path(a.ledger).read_text().splitlines() if l.strip()]
     cards_feed = json.loads(Path(a.cards).read_text()) if a.cards else None
+    if cards_feed and cards_feed.get("schema") != "moneyball-cards-feed/v1":
+        raise SystemExit(
+            f"unexpected cards feed schema: {cards_feed.get('schema')!r}"
+        )
     card_ids, card_aliases = _card_aliases(cards_feed)
 
     def _read_side_styles(styles):
