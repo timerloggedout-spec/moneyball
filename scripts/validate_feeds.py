@@ -6,9 +6,45 @@ schema moneyball-cards-feed/v1, unique card_ids, every non-null stat carries a r
 moniker_v2 only with a graduation receipt, null stats carry an honest state. Exit 1 on
 any violation."""
 import json, sys, pathlib
+from datetime import datetime, timezone, timedelta
 root = pathlib.Path(__file__).resolve().parent.parent
 feed = json.loads((root / "data" / "book-feed.json").read_text())
 errs = []
+
+
+def check_generated_at(path, label):
+    if not path.exists():
+        return
+    try:
+        obj = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        errs.append(f"{label}: cannot read JSON for generated_at check: {exc}")
+        return
+    stamp = obj.get("generated_at")
+    if not isinstance(stamp, str) or not stamp.strip():
+        errs.append(f"{label}: generated_at missing (unstamped feeds are stale)")
+        return
+    try:
+        parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except ValueError:
+        errs.append(f"{label}: generated_at is not ISO-8601: {stamp!r}")
+        return
+    if parsed.tzinfo is None:
+        errs.append(f"{label}: generated_at must include a timezone: {stamp!r}")
+    elif parsed > datetime.now(timezone.utc) + timedelta(minutes=5):
+        errs.append(f"{label}: generated_at is in the future: {stamp!r}")
+
+
+for rel, label in (
+    ("book-feed.json", "book feed"),
+    ("cards-feed.json", "cards feed"),
+    ("proposals-feed.json", "proposals feed"),
+    ("pools-feed.json", "pools feed"),
+    ("wallets-feed.json", "wallets feed"),
+    ("settlement-report.json", "settlement report"),
+):
+    check_generated_at(root / "data" / rel, label)
+
 if feed.get("schema") != "agentic-gambling-book-feed/v1":
     errs.append(f"schema mismatch: {feed.get('schema')!r}")
 subs = feed.get("subjects", [])
@@ -120,8 +156,17 @@ if pools_path.exists():
     if cards_path.exists():
         card_ids = {c.get("card_id") for c in json.loads(cards_path.read_text()).get("cards", [])}
     for p in pf.get("pools", []):
-        if card_ids and p.get("card_id") not in card_ids:
-            errs.append(f"pool {p.get('pool_wallet_id')} references unknown card {p.get('card_id')}")
+        card_id = p.get("card_id")
+        if card_id is not None:
+            if not card_ids:
+                errs.append(f"pool {p.get('pool_wallet_id')}: card_id present but cards feed is unavailable")
+            elif card_id not in card_ids:
+                errs.append(f"pool {p.get('pool_wallet_id')} references unknown card {card_id}")
+        elif p.get("grandfathered") and p.get("card_moniker"):
+            errs.append(
+                f"pool {p.get('pool_wallet_id')}: grandfathered card "
+                f"{p.get('card_moniker')!r} is missing a resolvable card_id"
+            )
         if not p.get("styles"):
             errs.append(f"pool {p.get('pool_wallet_id')} missing styles")
         if not p.get("receipts"):
