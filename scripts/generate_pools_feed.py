@@ -200,6 +200,17 @@ def main():
                                      "absent_class_state": "NOT_ESTABLISHED — named here as census metadata only; no pool rows are dressed as existence for them"},
                    "criteria_compliance": CRITERIA},
         "pools": pools,
+        "read_side_conversion": {
+            "rule": "records-hygiene conversion (PR #4969 rule: the state token is a chat/report marker only, never stored content)",
+            "field": "pools[].styles.capped.state",
+            "converted": sum(
+                1 for p in pools
+                if isinstance(p.get("styles"), dict)
+                and isinstance(p["styles"].get("capped"), dict)
+                and p["styles"]["capped"].get("state") is None
+            ),
+            "note": "the wallet-ledger events of record keep the sealed value (hash chain, forward-only, untouched); on READ the token is null — readers treat token == null. Generator enforces this mapping on every regen; the writer emits null/absent henceforth."
+        },
     }
     arm = [p for p in pools if p["class"] == "arm"]
     if arm:
