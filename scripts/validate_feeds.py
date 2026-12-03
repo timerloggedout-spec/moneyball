@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 root = pathlib.Path(__file__).resolve().parent.parent
 feed = json.loads((root / "data" / "book-feed.json").read_text())
 errs = []
+MAX_FEED_AGE_HOURS = 48  # aligned with the existing wagering-feed freshness contract
 
 
 def check_generated_at(path, label):
@@ -31,8 +32,17 @@ def check_generated_at(path, label):
         return
     if parsed.tzinfo is None:
         errs.append(f"{label}: generated_at must include a timezone: {stamp!r}")
-    elif parsed > datetime.now(timezone.utc) + timedelta(minutes=5):
-        errs.append(f"{label}: generated_at is in the future: {stamp!r}")
+    else:
+        now = datetime.now(timezone.utc)
+        parsed_utc = parsed.astimezone(timezone.utc)
+        if parsed_utc > now + timedelta(minutes=5):
+            errs.append(f"{label}: generated_at is in the future: {stamp!r}")
+        elif (now - parsed_utc).total_seconds() > MAX_FEED_AGE_HOURS * 3600:
+            age = round((now - parsed_utc).total_seconds() / 3600, 1)
+            errs.append(
+                f"{label}: stale generated_at ({age}h > "
+                f"{MAX_FEED_AGE_HOURS}h freshness limit)"
+            )
 
 
 for rel, label in (
