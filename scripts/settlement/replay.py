@@ -291,6 +291,7 @@ def main(argv):
 
     report = {
         "schema": SCHEMA,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generated_from": {"book": book_path, "ledger": ledger_path, "ledger_events": len(events)},
         "subjects_checked": len(subjects),
         "positions_total": len(positions),

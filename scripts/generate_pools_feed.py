@@ -16,11 +16,13 @@ named NOT_ESTABLISHED cells (census metadata only — never dressed rows)
 and the DoE criteria-compliance statements.
 
 Usage:
-  generate_pools_feed.py --ledger wallet-ledger.jsonl --out pools-feed.json
-                         [--ledger-blob SHA] [--generator-note TEXT]
+  generate_pools_feed.py --ledger wallet-ledger.jsonl --cards cards-feed.json
+                         --out pools-feed.json [--ledger-blob SHA]
+                         [--generator-note TEXT]
 """
-import argparse, json
+import argparse, json, re
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 NOT_ESTABLISHED_CELLS = [
@@ -48,14 +50,66 @@ CRITERIA = {
 }
 
 
+def _slug(value):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", str(value).lower()).strip("-"))
+
+
+def _card_aliases(cards_feed):
+    aliases = {}
+    card_ids = set()
+    for card in (cards_feed or {}).get("cards", []):
+        card_id = card.get("card_id")
+        if not card_id:
+            continue
+        card_ids.add(card_id)
+        for alias in (card_id, card.get("moniker_v1"), card.get("moniker_v2")):
+            if alias:
+                aliases[str(alias)] = card_id
+                aliases[_slug(alias)] = card_id
+    return card_ids, aliases
+
+
+def _resolve_card_id(event, card_ids, aliases):
+    card_ref = event.get("card_ref")
+    if card_ref:
+        if not card_ids and not aliases:
+            return str(card_ref)
+        resolved = card_ref if card_ref in card_ids else aliases.get(str(card_ref)) or aliases.get(_slug(card_ref))
+        if resolved:
+            return resolved
+        raise SystemExit(
+            f"pool {event.get('wallet_id')}: card_ref {card_ref!r} does not resolve "
+            "against data/cards-feed.json"
+        )
+
+    moniker = event.get("card_moniker")
+    if moniker:
+        resolved = aliases.get(str(moniker)) or aliases.get(_slug(moniker))
+        if resolved:
+            return resolved
+        raise SystemExit(
+            f"pool {event.get('wallet_id')}: card_moniker {moniker!r} has no "
+            "matching card; refusing to emit card_id=null"
+        )
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--ledger-blob", default=None)
     ap.add_argument("--generator-note", default=None)
+    ap.add_argument("--cards", default=None,
+                    help="cards-feed.json; resolves legacy card_moniker aliases")
     a = ap.parse_args()
     events = [json.loads(l) for l in Path(a.ledger).read_text().splitlines() if l.strip()]
+    cards_feed = json.loads(Path(a.cards).read_text()) if a.cards else None
+    if cards_feed and cards_feed.get("schema") != "moneyball-cards-feed/v1":
+        raise SystemExit(
+            f"unexpected cards feed schema: {cards_feed.get('schema')!r}"
+        )
+    card_ids, card_aliases = _card_aliases(cards_feed)
 
     def _read_side_styles(styles):
         # Records-hygiene conversion (PR #4969 rule): the state token is a
@@ -113,8 +167,13 @@ def main():
                                 "snapshot can be stamped)")
         if gf:
             p["grandfathered"] = True
-            p["card_id"] = e.get("card_ref")
-            p["card_moniker"] = e.get("card_moniker")
+            card_id = _resolve_card_id(e, card_ids, card_aliases)
+            if card_id is not None:
+                p["card_id"] = card_id
+            else:
+                p["card_ref_state"] = "NOT_ESTABLISHED"
+            if e.get("card_moniker"):
+                p["card_moniker"] = e["card_moniker"]
             p["naming_note"] = ("unscoped id grandfathered under the class-scoped naming ruling "
                                 "(pool:<class>:<slug> for new pools); entity counts as provisioned "
                                 "through this pool")
@@ -129,6 +188,7 @@ def main():
         gen_note += "; " + a.generator_note
     feed = {
         "schema": "moneyball-pools-feed/v1",
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generated_from": {"ledger": "termux-monorepo/ops/agentic-gambling/site/wallet-ledger.jsonl",
                            "ledger_events": len(events), "head_seq": events[-1]["seq"],
                            "ledger_blob": a.ledger_blob, "generator": gen_note},
@@ -140,6 +200,17 @@ def main():
                                      "absent_class_state": "NOT_ESTABLISHED — named here as census metadata only; no pool rows are dressed as existence for them"},
                    "criteria_compliance": CRITERIA},
         "pools": pools,
+        "read_side_conversion": {
+            "rule": "records-hygiene conversion (PR #4969 rule: the state token is a chat/report marker only, never stored content)",
+            "field": "pools[].styles.capped.state",
+            "converted": sum(
+                1 for p in pools
+                if isinstance(p.get("styles"), dict)
+                and isinstance(p["styles"].get("capped"), dict)
+                and p["styles"]["capped"].get("state") is None
+            ),
+            "note": "the wallet-ledger events of record keep the sealed value (hash chain, forward-only, untouched); on READ the token is null — readers treat token == null. Generator enforces this mapping on every regen; the writer emits null/absent henceforth."
+        },
     }
     arm = [p for p in pools if p["class"] == "arm"]
     if arm:
