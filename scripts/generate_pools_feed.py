@@ -16,8 +16,9 @@ named NOT_ESTABLISHED cells (census metadata only — never dressed rows)
 and the DoE criteria-compliance statements.
 
 Usage:
-  generate_pools_feed.py --ledger wallet-ledger.jsonl --out pools-feed.json
-                         [--ledger-blob SHA] [--generator-note TEXT]
+  generate_pools_feed.py --ledger wallet-ledger.jsonl --cards cards-feed.json
+                         --out pools-feed.json [--ledger-blob SHA]
+                         [--generator-note TEXT]
 """
 import argparse, json, re
 from collections import Counter
