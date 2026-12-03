@@ -37,7 +37,7 @@ jobs:
           import hashlib, os
           from pathlib import Path
           data = Path(os.environ["RUNNER_TEMP"] + "/wallet-ledger.jsonl").read_bytes()
-          blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+          blob = hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"blob={blob}\\n")
           PY
